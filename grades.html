@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gradeway - Grades</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <h1>Gradeway</h1>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="grades.html">Grades</a></li>
+            <li><a href="gpa.html">GPA Calculator</a></li>
+            <li><a href="reminders.html">Reminders</a></li>
+        </ul>
+    </nav>
+
+
+    <main class="container">
+
+        <section class="page-header">
+
+            <div>
+                <h2>Your Grades</h2>
+                <p>Track your classes and performance</p>
+            </div>
+
+            <button
+                class="add-class-button"
+                onclick="toggleClassForm()"
+            >
+                + Add Class
+            </button>
+
+        </section>
+
+
+        <section
+            class="class-form"
+            id="classForm"
+        >
+
+            <div class="form-header">
+
+                <h3>Add a Class</h3>
+
+                <button
+                    class="close-button"
+                    onclick="toggleClassForm()"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <input
+                type="text"
+                id="className"
+                placeholder="Class Name"
+            >
+
+
+            <select id="classType">
+
+                <option value="academic">
+                    Academic
+                </option>
+
+                <option value="kap">
+                    KAP
+                </option>
+
+            </select>
+
+
+            <button
+                class="create-button"
+                onclick="createClass()"
+            >
+                Create Class
+            </button>
+
+        </section>
+
+
+        <section
+            class="grades-grid"
+            id="gradesGrid"
+        >
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GPA Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <nav>
+    <h1>Gradeway</h1>
+
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="grades.html">Grades</a></li>
+      <li><a href="gpa.html">GPA Calculator</a></li>
+      <li><a href="reminders.html">Reminders</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+
+    <section class="page-header">
+      <h2>GPA Calculator</h2>
+      <p>Enter up to 7 classes</p>
+    </section>
+
+    <section class="card">
+
+      <div id="classes">
+
+        <div class="row">
+
+          <select class="type">
+            <option value="academic">Academic</option>
+            <option value="kap">KAP</option>
+          </select>
+
+        <input type="number" class="grade" placeholder="0–100">
+
+      </div>
+
+      </div>
+
+      <button onclick="addClass()">Add Class</button>
+      <button onclick="calculateGPA()">Calculate GPA</button>
+
+      <h3 id="result"></h3>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
+
+
+
+

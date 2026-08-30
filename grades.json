@@ -1,0 +1,19 @@
+[
+    {
+        "class": "Biology",
+        "grade": 97,
+        "type": "KAP"
+    },
+
+    {
+        "class": "English",
+        "grade": 91,
+        "type": "Academic"
+    },
+
+    {
+        "class": "Algebra II",
+        "grade": 95,
+        "type": "KAP"
+    }
+]
