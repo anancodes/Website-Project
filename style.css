@@ -2,6 +2,29 @@
    GRADeway — GLOBAL DESIGN
 ========================= */
 
+:root {
+    /* Ink & brass — academic palette */
+    --ink: #1B2A4A;
+    --ink-soft: #45527A;
+    --paper: #F5F7FA;
+    --surface: #FFFFFF;
+    --border: #DCE1E8;
+    --muted: #6B7488;
+
+    --brass: #B8860B;
+    --brass-deep: #8B6508;
+    --brass-tint: rgba(184, 134, 11, 0.1);
+
+    --grade-a: #2F6F4E;
+    --grade-b: #3B5787;
+    --grade-c: #C08A1E;
+    --grade-f: #B03A2E;
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -12,10 +35,20 @@ html {
 
 body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
-    background: #FFFFFF;
-    color: #1F2937;
+    font-family: var(--font-body);
+    background: var(--paper);
+    color: var(--ink);
     line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 /* =========================
@@ -28,9 +61,8 @@ nav {
     justify-content: space-between;
     align-items: center;
     padding: 16px 6%;
-    border-bottom: 1px solid #E5E7EB;
-    background: #FFFFFF;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border-bottom: 2px solid var(--ink);
+    background: var(--surface);
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -38,10 +70,12 @@ nav {
 
 nav h1 {
     margin: 0;
+    font-family: var(--font-display);
     font-size: 24px;
-    font-weight: 700;
-    color: #3B82F6;
-    letter-spacing: -0.5px;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--ink);
+    letter-spacing: -0.3px;
 }
 
 nav ul {
@@ -54,15 +88,25 @@ nav ul {
 }
 
 nav a {
-    color: #6B7280;
+    color: var(--muted);
     text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
     transition: color 0.2s ease;
 }
 
 nav a:hover {
-    color: #3B82F6;
+    color: var(--brass-deep);
+}
+
+nav a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 2px;
 }
 
 /* =========================
@@ -70,23 +114,38 @@ nav a:hover {
 ========================= */
 
 .hero {
-    background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
-    color: white;
+    background: linear-gradient(135deg, #1B2A4A 0%, #24365C 100%);
+    color: #FFFFFF;
     padding: 80px 6%;
     text-align: center;
 }
 
 .hero h2 {
-    margin: 0 0 16px;
+    margin: 0 0 20px;
+    font-family: var(--font-display);
     font-size: 48px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.2;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 20px;
+}
+
+.hero h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 3px;
+    background: var(--brass);
 }
 
 .hero p {
     margin: 0;
     font-size: 18px;
-    opacity: 0.95;
+    color: #D7DCE8;
     max-width: 600px;
     margin-left: auto;
     margin-right: auto;
@@ -97,21 +156,22 @@ nav a:hover {
 ========================= */
 
 .about {
-    background: #F9FAFB;
+    background: var(--surface);
     padding: 60px 6%;
-    border-top: 1px solid #E5E7EB;
+    border-top: 1px solid var(--border);
 }
 
 .about h3 {
     margin: 0 0 16px;
+    font-family: var(--font-display);
     font-size: 28px;
-    font-weight: 700;
-    color: #111827;
+    font-weight: 600;
+    color: var(--ink);
 }
 
 .about p {
     margin: 0;
-    color: #6B7280;
+    color: var(--muted);
     font-size: 16px;
     line-height: 1.8;
     max-width: 600px;
@@ -150,25 +210,26 @@ nav a:hover {
 .page-header h2,
 .grades-header h2 {
     margin: 0 0 8px;
+    font-family: var(--font-display);
     font-size: 40px;
-    font-weight: 700;
-    color: #111827;
-    letter-spacing: -0.5px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.3px;
 }
 
 .page-header p,
 .grades-header p {
     margin: 0;
-    color: #6B7280;
+    color: var(--muted);
     font-size: 16px;
 }
 
 .add-class-button {
     padding: 12px 24px;
-    background: #3B82F6;
+    background: var(--brass-deep);
     color: white;
     border: none;
-    border-radius: 8px;
+    border-radius: 6px;
     font-weight: 600;
     font-size: 14px;
     cursor: pointer;
@@ -177,8 +238,8 @@ nav a:hover {
 }
 
 .add-class-button:hover {
-    background: #2563EB;
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    background: var(--ink);
+    box-shadow: 0 4px 12px rgba(27, 42, 74, 0.25);
 }
 
 .add-class-button:active {
@@ -194,11 +255,11 @@ nav a:hover {
     max-width: 1400px;
     margin: 0 auto 40px;
     padding: 30px;
-    background: #FFFFFF;
-    color: #1F2937;
-    border: 1px solid #E5E7EB;
-    border-radius: 12px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(27, 42, 74, 0.04);
 }
 
 /* =========================
@@ -250,25 +311,25 @@ select {
     flex-direction: column;
     justify-content: space-between;
     padding: 32px;
-    background: #FFFFFF;
-    border: 2px solid #E5E7EB;
-    border-radius: 12px;
-    color: #1F2937;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    color: var(--ink);
     text-decoration: none;
     transition: all 0.2s ease;
     cursor: pointer;
 }
 
 .dashboard-item:hover {
-    border-color: #3B82F6;
-    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+    border-color: var(--brass);
+    box-shadow: 0 8px 24px rgba(184, 134, 11, 0.15);
     transform: translateY(-4px);
 }
 
 .dashboard-label {
     display: block;
     margin-bottom: 12px;
-    color: #6B7280;
+    color: var(--brass-deep);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -277,26 +338,27 @@ select {
 
 .dashboard-item h3 {
     margin: 0 0 8px;
+    font-family: var(--font-display);
     font-size: 24px;
-    font-weight: 700;
-    color: #111827;
+    font-weight: 600;
+    color: var(--ink);
 }
 
 .dashboard-item p {
     margin: 0;
-    color: #6B7280;
+    color: var(--muted);
     font-size: 15px;
 }
 
 .dashboard-arrow {
-    color: #9CA3AF;
+    color: #B7BECC;
     font-size: 24px;
     margin-top: 16px;
     transition: all 0.2s ease;
 }
 
 .dashboard-item:hover .dashboard-arrow {
-    color: #3B82F6;
+    color: var(--brass-deep);
     transform: translateX(8px);
 }
 
@@ -321,15 +383,15 @@ select {
     width: 100%;
     margin: 0;
     padding: 0;
-    background: #FFFFFF;
-    border: 1px solid #E5E7EB;
-    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
     overflow: hidden;
     transition: all 0.2s ease;
 }
 
 .grade-card:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 12px rgba(27, 42, 74, 0.08);
 }
 
 /* =========================
@@ -348,11 +410,11 @@ select {
 }
 
 .class-header:hover {
-    background-color: #F9FAFB;
+    background-color: var(--paper);
 }
 
 .grade-card.expanded .class-header {
-    border-bottom-color: #E5E7EB;
+    border-bottom-color: var(--border);
 }
 
 /* =========================
@@ -368,19 +430,21 @@ select {
 
 .class-info h3 {
     margin: 0;
-    font-size: 18px;
+    font-family: var(--font-display);
+    font-size: 19px;
     font-weight: 600;
-    color: #111827;
-    letter-spacing: -0.3px;
+    color: var(--ink);
+    letter-spacing: -0.2px;
 }
 
 .class-info p {
     margin: 0;
-    color: #9CA3AF;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.5px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
+    font-family: var(--font-mono);
 }
 
 /* =========================
@@ -390,31 +454,49 @@ select {
 .class-summary {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 20px;
     min-width: 180px;
     justify-content: flex-end;
 }
 
+/* Signature element: grade value rendered as a stamped seal,
+   like an official mark on a report card. */
 .grade-value {
-    font-size: 48px;
-    font-weight: 700;
-    letter-spacing: -1px;
-    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.grade-card:hover .grade-value {
+    transform: rotate(-4deg);
 }
 
 .expand-icon {
-    color: #D1D5DB;
+    color: #C3C9D4;
     font-size: 20px;
     transition: all 0.2s ease;
 }
 
 .class-header:hover .expand-icon {
-    color: #6B7280;
+    color: var(--muted);
 }
 
 .grade-card.expanded .expand-icon {
     transform: rotate(180deg);
-    color: #6B7280;
+    color: var(--muted);
 }
 
 /* =========================
@@ -422,19 +504,19 @@ select {
 ========================= */
 
 .grade-a {
-    color: #22C55E;
+    color: var(--grade-a);
 }
 
 .grade-b {
-    color: #3B82F6;
+    color: var(--grade-b);
 }
 
 .grade-c {
-    color: #F59E0B;
+    color: var(--grade-c);
 }
 
 .grade-f {
-    color: #EF4444;
+    color: var(--grade-f);
 }
 
 /* =========================
@@ -480,11 +562,12 @@ select {
 .section-title h4,
 .weights-section h4 {
     margin: 0 0 16px;
-    color: #6B7280;
+    color: var(--muted);
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
+    font-family: var(--font-mono);
 }
 
 /* =========================
@@ -502,15 +585,15 @@ select {
     justify-content: space-between;
     align-items: center;
     padding: 12px 14px;
-    background: #F9FAFB;
-    border-radius: 8px;
-    color: #374151;
+    background: var(--paper);
+    border-radius: 6px;
+    color: var(--ink-soft);
     font-size: 14px;
-    border: 1px solid #E5E7EB;
+    border: 1px solid var(--border);
 }
 
 .assignment span {
-    color: #1F2937;
+    color: var(--ink);
     font-weight: 500;
 }
 
@@ -526,8 +609,8 @@ select {
 .assignment button {
     padding: 6px 12px;
     background: transparent;
-    color: #6B7280;
-    border: 1px solid #D1D5DB;
+    color: var(--muted);
+    border: 1px solid var(--border);
     border-radius: 6px;
     font-size: 12px;
     font-weight: 500;
@@ -536,9 +619,9 @@ select {
 }
 
 .assignment button:hover {
-    color: #1F2937;
-    border-color: #6B7280;
-    background: #F3F4F6;
+    color: var(--ink);
+    border-color: var(--ink-soft);
+    background: var(--paper);
 }
 
 /* =========================
@@ -557,22 +640,22 @@ select {
     flex: 1;
     min-width: 120px;
     padding: 10px 12px;
-    background: #FFFFFF;
-    color: #1F2937;
-    border: 1px solid #D1D5DB;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
     border-radius: 6px;
     font-size: 14px;
 }
 
 .add-assignment input:focus,
 .add-assignment select:focus {
-    border-color: #3B82F6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    border-color: var(--brass);
+    box-shadow: 0 0 0 3px var(--brass-tint);
 }
 
 .add-assignment button {
     padding: 10px 18px;
-    background: #3B82F6;
+    background: var(--brass-deep);
     color: white;
     border: none;
     border-radius: 6px;
@@ -582,8 +665,8 @@ select {
 }
 
 .add-assignment button:hover {
-    background: #2563EB;
-    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+    background: var(--ink);
+    box-shadow: 0 2px 8px rgba(27, 42, 74, 0.25);
 }
 
 /* =========================
@@ -605,29 +688,31 @@ select {
 }
 
 .weights label {
-    color: #6B7280;
+    color: var(--muted);
     font-size: 13px;
     font-weight: 600;
 }
 
 .weights input {
     padding: 10px 12px;
-    background: #FFFFFF;
-    color: #1F2937;
-    border: 1px solid #D1D5DB;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
     border-radius: 6px;
     font-size: 14px;
+    font-family: var(--font-mono);
 }
 
 .weights input:focus {
-    border-color: #3B82F6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    border-color: var(--brass);
+    box-shadow: 0 0 0 3px var(--brass-tint);
 }
 
 .save-weights-button {
     margin-top: 12px;
+    margin-right: 10px;
     padding: 10px 18px;
-    background: #3B82F6;
+    background: var(--brass-deep);
     color: white;
     border: none;
     border-radius: 6px;
@@ -636,8 +721,24 @@ select {
 }
 
 .save-weights-button:hover {
-    background: #2563EB;
-    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+    background: var(--ink);
+    box-shadow: 0 2px 8px rgba(27, 42, 74, 0.25);
+}
+
+.delete-class-button {
+    margin-top: 12px;
+    padding: 10px 18px;
+    background: transparent;
+    color: var(--grade-f);
+    border: 1px solid var(--grade-f);
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.delete-class-button:hover {
+    background: var(--grade-f);
+    color: white;
 }
 
 /* =========================
@@ -649,9 +750,9 @@ select {
     max-width: 1400px;
     margin: 0 auto 30px;
     padding: 28px;
-    background: #FFFFFF;
-    border: 1px solid #E5E7EB;
-    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
     display: none;
     animation: slideDown 0.3s ease;
 }
@@ -669,9 +770,10 @@ select {
 
 .form-header h3 {
     margin: 0;
+    font-family: var(--font-display);
     font-size: 20px;
-    font-weight: 700;
-    color: #111827;
+    font-weight: 600;
+    color: var(--ink);
 }
 
 .close-button {
@@ -689,16 +791,16 @@ select {
 }
 
 .close-button:hover {
-    color: #6B7280;
+    color: var(--muted);
 }
 
 .class-form input,
 .class-form select {
     padding: 11px 12px;
     margin-right: 12px;
-    background: #FFFFFF;
-    color: #1F2937;
-    border: 1px solid #D1D5DB;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
     border-radius: 6px;
     font-size: 14px;
     margin-bottom: 12px;
@@ -706,8 +808,8 @@ select {
 
 .class-form input:focus,
 .class-form select:focus {
-    border-color: #3B82F6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    border-color: var(--brass);
+    box-shadow: 0 0 0 3px var(--brass-tint);
 }
 
 .form-row {
@@ -727,7 +829,7 @@ select {
 
 .create-button {
     padding: 12px 24px;
-    background: #3B82F6;
+    background: var(--brass-deep);
     color: white;
     border: none;
     border-radius: 6px;
@@ -737,8 +839,59 @@ select {
 }
 
 .create-button:hover {
-    background: #2563EB;
-    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+    background: var(--ink);
+    box-shadow: 0 2px 8px rgba(27, 42, 74, 0.25);
+}
+
+/* =========================
+   GPA CALCULATOR PAGE
+========================= */
+
+#classes .row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+#classes .row select,
+#classes .row input {
+    flex: 1;
+    min-width: 140px;
+    padding: 10px 12px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+#classes .row select:focus,
+#classes .row input:focus {
+    border-color: var(--brass);
+    box-shadow: 0 0 0 3px var(--brass-tint);
+}
+
+.card > button {
+    padding: 11px 20px;
+    margin: 4px 8px 4px 0;
+    background: var(--brass-deep);
+    color: white;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.card > button:hover {
+    background: var(--ink);
+    box-shadow: 0 2px 8px rgba(27, 42, 74, 0.25);
+}
+
+#result {
+    margin-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
 }
 
 /* =========================
@@ -818,7 +971,10 @@ select {
     }
 
     .grade-value {
-        font-size: 32px;
+        width: 52px;
+        height: 52px;
+        font-size: 12px;
+        outline-offset: 2px;
     }
 
     .class-content {

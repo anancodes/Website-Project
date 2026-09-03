@@ -161,6 +161,19 @@ function createClass() {
     toggleClassForm();
 }
 
+function deleteClass(index) {
+    if (!confirm("Delete this class? This will remove all its assignments too.")) {
+        return;
+    }
+
+    classesCache = loadClasses();
+    classesCache.splice(index, 1);
+    saveClasses();
+
+    displayClasses();
+    calculateGPA();
+}
+
 function toggleClassForm() {
     const form = document.getElementById("classForm");
     if (form) {
@@ -443,6 +456,9 @@ function displayClasses() {
             </div>
             <button class="save-weights-button" onclick="saveWeights(${index})">
                 Save Weights
+            </button>
+            <button class="delete-class-button" onclick="deleteClass(${index})">
+                Delete Class
             </button>
         `;
 
