@@ -1,0 +1,13 @@
+{
+  "name": "gradeway",
+  "version": "0.2.0",
+  "description": "Gradeway - student grade tracker with HAC sync",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "express": "^4.19.2"
+  }
+}

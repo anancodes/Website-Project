@@ -37,6 +37,22 @@ function saveClasses() {
 // GPA CALCULATION (Optimized)
 // =============================================
 
+// Katy ISD's official grade-point brackets by course type. Each type
+// maxes out at 90+, drops by 1 per bracket, and floors at 0 below 70.
+const GPA_SCALE = {
+    academic: 4,
+    dual: 4.5,
+    kap: 5
+};
+
+function averageToPoints(average, type) {
+    const max = GPA_SCALE[type] ?? GPA_SCALE.academic;
+    if (average >= 90) return max;
+    if (average >= 80) return max - 1;
+    if (average >= 70) return max - 2;
+    return 0;
+}
+
 function getCategoryAverage(course, category) {
     const filteredAssignments = course.assignments.filter(
         assignment => assignment.category === category
@@ -93,19 +109,7 @@ function calculateGPA() {
 
         if (average === null) return;
 
-        let points = 0;
-
-        if (course.type === "academic") {
-            if (average >= 90) points = 4;
-            else if (average >= 80) points = 3;
-            else if (average >= 70) points = 2;
-            else points = 0;
-        } else {
-            if (average >= 90) points = 5;
-            else if (average >= 80) points = 4;
-            else if (average >= 70) points = 3;
-            else points = 0;
-        }
+        const points = averageToPoints(average, course.type);
 
         totalPoints += points;
         classCount++;
@@ -159,6 +163,85 @@ function createClass() {
 
     document.getElementById("className").value = "";
     toggleClassForm();
+}
+
+// Syncs classes from HAC via the backend's /api/sync endpoint. Any
+// class the response includes has a sectionKey (HAC's unique course
+// ID) — those replace matching local classes (or get added if new).
+// Classes without a sectionKey (added manually in the UI) are never
+// touched by a sync.
+//
+// The backend caches sessions server-side, so most calls need no
+// credentials at all. If it responds with auth_required (no cached
+// session, or the cached one expired), we show a login form and
+// retry with what the user enters there.
+async function syncFromHAC(credentials) {
+    const button = document.getElementById("syncButton");
+    const originalText = button ? button.textContent : "";
+    if (button) {
+        button.textContent = "Syncing...";
+        button.disabled = true;
+    }
+
+    try {
+        const response = await fetch("/api/sync", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(credentials || {})
+        });
+
+        if (response.status === 401) {
+            openHacLoginForm();
+            return;
+        }
+
+        if (!response.ok) {
+            const body = await response.json().catch(() => ({}));
+            throw new Error(body.message || `Server responded with ${response.status}`);
+        }
+
+        const hacClasses = await response.json();
+
+        classesCache = loadClasses();
+        const manualClasses = classesCache.filter(c => !c.sectionKey);
+        classesCache = [...hacClasses, ...manualClasses];
+
+        saveClasses();
+        displayClasses();
+        calculateGPA();
+        closeHacLoginForm();
+    } catch (e) {
+        console.error("Sync failed:", e);
+        alert(e.message || "Couldn't sync with HAC. Check your connection and try again.");
+    } finally {
+        if (button) {
+            button.textContent = originalText;
+            button.disabled = false;
+        }
+    }
+}
+
+function openHacLoginForm() {
+    const form = document.getElementById("hacLoginForm");
+    if (form) form.classList.add("show");
+}
+
+function closeHacLoginForm() {
+    const form = document.getElementById("hacLoginForm");
+    if (form) form.classList.remove("show");
+}
+
+function submitHacLogin() {
+    const username = document.getElementById("hacUsername").value.trim();
+    const password = document.getElementById("hacPassword").value;
+
+    if (!username || !password) {
+        alert("Enter your HAC username and password.");
+        return;
+    }
+
+    syncFromHAC({ username, password });
 }
 
 function deleteClass(index) {
@@ -341,8 +424,8 @@ function displayClasses() {
         const summary = document.createElement("div");
         summary.className = `class-summary ${gradeClass}`;
         summary.innerHTML = `
-            <span class="grade-value ${gradeClass}">
-                ${average === null ? "N/A" : `${average.toFixed(2)}%`}
+            <span class="grade-value ${gradeClass}" title="${average === null ? "No grades yet" : `${average.toFixed(2)}%`}">
+                ${average === null ? "N/A" : `${Math.round(average)}%`}
             </span>
             <span class="expand-icon">▼</span>
         `;
