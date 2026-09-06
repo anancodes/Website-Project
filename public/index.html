@@ -5,79 +5,53 @@
   <title>Gradeway</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <nav>
-    <h1>Gradeway</h1>
+  <main class="landing-hero">
+    <div class="landing-hero-content">
 
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="grades.html">Grades</a></li>
-      <li><a href="gpa.html">GPA Calculator</a></li>
-      <li><a href="reminders.html">Reminders</a></li>
-    </ul>
-  </nav>
+      <h1 id="landingHeadline">Gradeway</h1>
 
-  <header class="hero">
-    <div class="container">
-      <h2>Organize Your Academic Life</h2>
-      <p>A simple system to track grades, calculate GPA, and manage school tasks.</p>
+      <div class="landing-hero-actions" id="newUserActions">
+        <a href="grades.html?action=sync" class="add-class-button">Sync with HAC</a>
+        <a href="grades.html?action=add" class="add-class-button sync-hac-button">Add Classes Manually</a>
+      </div>
+
+      <div class="landing-hero-actions" id="returningUserActions" style="display:none;">
+        <a href="grades.html" class="add-class-button">Continue to Grades</a>
+      </div>
+
+      <div class="landing-hero-seals" aria-hidden="true">
+        <span class="landing-seal grade-a">96</span>
+        <span class="landing-seal grade-b">89</span>
+        <span class="landing-seal grade-a">100</span>
+      </div>
+
     </div>
-  </header>
+  </main>
 
-  <section class="about">
-    <div class="container">
-      <h3>What is Gradeway?</h3>
-      <p>
-        Gradeway is a lightweight student dashboard designed to help you stay on top of schoolwork without stress or clutter.
-      </p>
-    </div>
-  </section>
+  <script>
+    // Returning users (already have classes saved, from a prior sync
+    // or manual entry) get a simple "Continue" path instead of being
+    // asked to sync/add again from scratch.
+    (function () {
+      let classes = [];
+      try {
+        classes = JSON.parse(localStorage.getItem("classes")) || [];
+      } catch (e) {
+        classes = [];
+      }
 
-  <section class="home-dashboard">
+      if (classes.length > 0) {
+        document.getElementById("newUserActions").style.display = "none";
+        document.getElementById("returningUserActions").style.display = "flex";
+      }
+    })();
+  </script>
 
-    <a href="grades.html" class="dashboard-item">
-
-        <div>
-            <span class="dashboard-label">GRADES</span>
-            <h3>Track your performance</h3>
-            <p>View classes, assignments, and averages.</p>
-        </div>
-
-        <span class="dashboard-arrow">→</span>
-
-    </a>
-
-
-    <a href="gpa.html" class="dashboard-item">
-
-        <div>
-            <span class="dashboard-label">GPA</span>
-            <h3>Understand your GPA</h3>
-            <p>Calculate and track your academic standing.</p>
-        </div>
-
-        <span class="dashboard-arrow">→</span>
-
-    </a>
-
-
-    <a href="reminders.html" class="dashboard-item">
-
-        <div>
-            <span class="dashboard-label">REMINDERS</span>
-            <h3>Stay on top of your work</h3>
-            <p>Keep track of assignments and important tasks.</p>
-        </div>
-
-        <span class="dashboard-arrow">→</span>
-
-    </a>
-
-  </section>
 </body>
 </html>

@@ -31,7 +31,7 @@ app.use(express.static("public"));
 // In-memory only — resets if the server restarts. That's fine: it
 // just means everyone re-authenticates once, same as a cold cache.
 const sessionStore = new Map();
-const SESSION_TTL_MS = 1000 * 60 * 60 * 6; // 6 hours, adjust once we know HAC's real timeout
+const SESSION_TTL_MS = 1000 * 60 * 60 * 6; // 6 hours,
 
 function generateToken() {
   return crypto.randomBytes(24).toString("hex");

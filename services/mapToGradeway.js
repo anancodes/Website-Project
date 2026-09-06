@@ -29,11 +29,16 @@ function mapToGradeway(courses) {
       if (key) weights[key] = parseFloat(cat.categoryWeight) || 0;
     });
 
-    const assignments = course.assignments.map((a) => ({
-      name: a.name.replace(/\s*\*$/, "").trim(),
-      grade: parseFloat(a.percentage) || 0,
-      category: (a.category || "").toLowerCase(),
-    }));
+    const assignments = course.assignments
+      .filter((a) => {
+        const parsed = parseFloat(a.percentage);
+        return !isNaN(parsed); // drop assignments HAC hasn't graded yet
+      })
+      .map((a) => ({
+        name: a.name.replace(/\s*\*$/, "").trim(),
+        grade: parseFloat(a.percentage),
+        category: (a.category || "").toLowerCase(),
+      }));
 
     return {
       name: cleanCourseName(course.name),
