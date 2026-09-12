@@ -2,37 +2,66 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Reminders</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gradeway - Schedule</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <nav class="navbar">
-    <h1 class="logo">Gradeway</h1>
+  <nav>
+    <h1>Gradeway</h1>
 
-    <ul class="nav-links">
+    <ul>
+      <li><a href="index.html">Home</a></li>
       <li><a href="grades.html">Grades</a></li>
       <li><a href="gpa.html">GPA Calculator</a></li>
-      <li><a href="reminders.html">Reminders</a></li>
+      <li><a href="reminders.html">Schedule</a></li>
     </ul>
   </nav>
 
   <main class="container">
 
-    <section class="grades-header">
-      <h2>Reminders</h2>
-      <p>Keep track of assignments</p>
+    <section class="page-header">
+      <div>
+        <h2>Your Schedule</h2>
+        <p>Synced straight from HAC</p>
+      </div>
+
+      <button
+        class="add-class-button"
+        id="syncScheduleButton"
+        onclick="syncSchedule()"
+      >
+        Sync Schedule
+      </button>
     </section>
 
-    <section class="card">
-      <p>No reminders yet</p>
+    <section class="class-form" id="scheduleLoginForm">
+      <div class="form-header">
+        <h3>Log in to HAC</h3>
+        <button class="close-button" onclick="closeScheduleLoginForm()">x</button>
+      </div>
+
+      <form onsubmit="event.preventDefault(); submitScheduleLogin();" autocomplete="on">
+        <input type="text" id="scheduleHacUsername" name="username" placeholder="HAC Username" autocomplete="username">
+        <input type="password" id="scheduleHacPassword" name="password" placeholder="HAC Password" autocomplete="current-password">
+        <button type="submit" class="create-button">Log In &amp; Sync</button>
+      </form>
     </section>
+
+    <section id="scheduleEmptyState" class="card">
+      <p>No schedule synced yet — click "Sync Schedule" above to pull it from HAC.</p>
+    </section>
+
+    <div id="scheduleGroups"></div>
 
   </main>
+
+  <script src="script.js"></script>
 
 </body>
 </html>

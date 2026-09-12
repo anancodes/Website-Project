@@ -14,6 +14,20 @@ const BASE_URL = "https://homeaccess.katyisd.org/HomeAccess";
 const LOGIN_PAGE_URL = `${BASE_URL}/Account/LogOn?ReturnUrl=%2fHomeAccess%2f`;
 const LOGIN_POST_URL = `${BASE_URL}/Account/LogOn`;
 
+// Matches what a real desktop Chrome sends. Some of HAC's legacy
+// pages appear to check for this (confirmed by comparing against a
+// real Puppeteer-driven browser) — plain Node fetch() sends none of
+// this by default, which was silently causing certain requests to
+// fail even with valid cookies.
+const BROWSER_HEADERS = {
+  "User-Agent":
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+  "sec-ch-ua": '"Chromium";v="130", "Google Chrome";v="130", "Not?A_Brand";v="99"',
+  "sec-ch-ua-mobile": "?0",
+  "sec-ch-ua-platform": '"macOS"',
+  "Upgrade-Insecure-Requests": "1",
+};
+
 class HacSession {
   constructor() {
     this.jar = {}; // cookie name -> value, accumulated across every request
@@ -34,13 +48,22 @@ class HacSession {
       .join("; ");
   }
 
+  // Cookie names currently held (for debugging — never logs values)
+  getCookieNames() {
+    return Object.keys(this.jar);
+  }
+
   // Fetch any HAC path using this session's cookies. Pass a full URL or
   // a path starting with "/" (relative to BASE_URL).
   async fetch(path, options = {}) {
     const url = path.startsWith("http") ? path : `${BASE_URL}${path}`;
     const res = await fetch(url, {
       ...options,
-      headers: { ...(options.headers || {}), Cookie: this._cookieHeader() },
+      headers: {
+        ...BROWSER_HEADERS,
+        ...(options.headers || {}),
+        Cookie: this._cookieHeader(),
+      },
     });
     this._updateJar(res);
     return res;
@@ -52,7 +75,7 @@ class HacSession {
     // Step 1: load the login page. We pull EVERY hidden field generically
     // (anti-forgery tokens, district-specific flags, etc.) instead of
     // hardcoding names, since these can rotate or change per district.
-    const loginPageRes = await fetch(LOGIN_PAGE_URL);
+    const loginPageRes = await fetch(LOGIN_PAGE_URL, { headers: BROWSER_HEADERS });
     this._updateJar(loginPageRes);
     const html = await loginPageRes.text();
     const $ = cheerio.load(html);
@@ -70,7 +93,9 @@ class HacSession {
     const loginRes = await fetch(LOGIN_POST_URL, {
       method: "POST",
       headers: {
+        ...BROWSER_HEADERS,
         "Content-Type": "application/x-www-form-urlencoded",
+        Referer: LOGIN_PAGE_URL,
         Cookie: this._cookieHeader(),
       },
       body: form.toString(),

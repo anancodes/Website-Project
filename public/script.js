@@ -452,8 +452,17 @@ function displayClasses() {
             const assignmentEl = document.createElement("div");
             assignmentEl.className = "assignment";
 
-            const span = document.createElement("span");
-            span.textContent = `${assignment.name} - ${assignment.grade}% - ${assignment.category}`;
+            const info = document.createElement("div");
+            info.className = "assignment-info";
+            info.innerHTML = `
+                <span class="assignment-name">${escapeHtml(assignment.name)}</span>
+                <span class="assignment-category">${escapeHtml(assignment.category)}</span>
+            `;
+
+            const gradeClass = getGradeClass(assignment.grade);
+            const gradeEl = document.createElement("span");
+            gradeEl.className = `assignment-grade ${gradeClass}`;
+            gradeEl.textContent = `${assignment.grade}%`;
 
             const actionsDiv = document.createElement("div");
             actionsDiv.className = "assignment-actions";
@@ -469,7 +478,8 @@ function displayClasses() {
             actionsDiv.appendChild(editBtn);
             actionsDiv.appendChild(deleteBtn);
 
-            assignmentEl.appendChild(span);
+            assignmentEl.appendChild(info);
+            assignmentEl.appendChild(gradeEl);
             assignmentEl.appendChild(actionsDiv);
             assignmentsList.appendChild(assignmentEl);
         });
@@ -576,16 +586,204 @@ function escapeHtml(text) {
 }
 
 // =============================================
+// SCHEDULE PAGE
+// =============================================
+
+function loadSchedule() {
+    try {
+        return JSON.parse(localStorage.getItem("schedule")) || [];
+    } catch (e) {
+        console.error("Error loading schedule from localStorage:", e);
+        return [];
+    }
+}
+
+function saveSchedule(schedule) {
+    try {
+        localStorage.setItem("schedule", JSON.stringify(schedule));
+    } catch (e) {
+        console.error("Error saving schedule to localStorage:", e);
+        alert("Failed to save schedule. Please check your storage.");
+    }
+}
+
+async function syncSchedule(credentials) {
+    const button = document.getElementById("syncScheduleButton");
+    const originalText = button ? button.textContent : "";
+    if (button) {
+        button.textContent = "Syncing...";
+        button.disabled = true;
+    }
+
+    try {
+        const response = await fetch("/api/sync-schedule", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(credentials || {})
+        });
+
+        if (response.status === 401) {
+            openScheduleLoginForm();
+            return;
+        }
+
+        if (!response.ok) {
+            const body = await response.json().catch(() => ({}));
+            throw new Error(body.message || `Server responded with ${response.status}`);
+        }
+
+        const schedule = await response.json();
+        saveSchedule(schedule);
+        displaySchedule();
+        closeScheduleLoginForm();
+    } catch (e) {
+        console.error("Schedule sync failed:", e);
+        alert(e.message || "Couldn't sync your schedule. Check your connection and try again.");
+    } finally {
+        if (button) {
+            button.textContent = originalText;
+            button.disabled = false;
+        }
+    }
+}
+
+function openScheduleLoginForm() {
+    const form = document.getElementById("scheduleLoginForm");
+    if (form) form.classList.add("show");
+}
+
+function closeScheduleLoginForm() {
+    const form = document.getElementById("scheduleLoginForm");
+    if (form) form.classList.remove("show");
+}
+
+function submitScheduleLogin() {
+    const username = document.getElementById("scheduleHacUsername").value.trim();
+    const password = document.getElementById("scheduleHacPassword").value;
+
+    if (!username || !password) {
+        alert("Enter your HAC username and password.");
+        return;
+    }
+
+    syncSchedule({ username, password });
+}
+
+// Groups schedule rows by their marking-period block (e.g. "M1, M2,
+// M3" vs "M4, M5, M6") and renders each group as its own table. We
+// don't guess which block is "currently active" — see the note from
+// when this was built.
+function displaySchedule() {
+    const container = document.getElementById("scheduleGroups");
+    const emptyState = document.getElementById("scheduleEmptyState");
+    if (!container || !emptyState) return;
+
+    const schedule = loadSchedule();
+    container.innerHTML = "";
+
+    if (schedule.length === 0) {
+        emptyState.style.display = "block";
+        return;
+    }
+    emptyState.style.display = "none";
+
+    const groups = new Map();
+    schedule.forEach((row) => {
+        const key = row.markingPeriods || "Schedule";
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(row);
+    });
+
+    // Order groups by the earliest marking-period number they contain
+    // (e.g. "M1, M2, M3" before "M4, M5, M6"), then label them
+    // sequentially as semesters rather than showing the raw codes.
+    const sortedKeys = [...groups.keys()].sort((a, b) => {
+        const numA = parseInt((a.match(/\d+/) || ["0"])[0], 10);
+        const numB = parseInt((b.match(/\d+/) || ["0"])[0], 10);
+        return numA - numB;
+    });
+
+    sortedKeys.forEach((markingPeriods, i) => {
+        const rows = groups.get(markingPeriods);
+        const groupEl = document.createElement("div");
+        groupEl.className = "schedule-group";
+
+        const title = document.createElement("h3");
+        title.className = "schedule-group-title";
+        title.innerHTML = `Semester ${i + 1} <span class="schedule-group-subtitle">(${escapeHtml(markingPeriods)})</span>`;
+        groupEl.appendChild(title);
+
+        const wrap = document.createElement("div");
+        wrap.className = "schedule-table-wrap";
+
+        const table = document.createElement("table");
+        table.className = "schedule-table";
+        table.innerHTML = `
+            <thead>
+                <tr>
+                    <th>Period</th>
+                    <th>Course</th>
+                    <th>Teacher</th>
+                    <th>Room</th>
+                    <th>Days</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${rows.map(row => `
+                    <tr>
+                        <td class="schedule-period">${escapeHtml(row.period)}</td>
+                        <td class="schedule-course">${escapeHtml(row.courseName)}</td>
+                        <td>${escapeHtml(row.teacher)}</td>
+                        <td>${escapeHtml(row.room)}</td>
+                        <td>${escapeHtml(row.days)}</td>
+                    </tr>
+                `).join("")}
+            </tbody>
+        `;
+
+        wrap.appendChild(table);
+        groupEl.appendChild(wrap);
+        container.appendChild(groupEl);
+    });
+}
+
+// =============================================
 // INITIALIZATION
 // =============================================
+
+// Handles the landing page's "Sync with HAC" / "Add Classes Manually"
+// buttons, which link here with ?action=sync or ?action=add so the
+// first click already does something instead of dropping the user on
+// an empty page.
+function handleLandingAction() {
+    const params = new URLSearchParams(window.location.search);
+    const action = params.get("action");
+    if (!action) return;
+
+    if (action === "sync" && typeof syncFromHAC === "function") {
+        syncFromHAC();
+    } else if (action === "add" && typeof toggleClassForm === "function") {
+        toggleClassForm();
+    }
+
+    // Clean the URL so refreshing doesn't repeat the action
+    params.delete("action");
+    const cleanUrl = window.location.pathname + (params.toString() ? `?${params}` : "");
+    window.history.replaceState({}, "", cleanUrl);
+}
 
 // Load and display classes on page load
 if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
         displayClasses();
         calculateGPA();
+        displaySchedule();
+        handleLandingAction();
     });
 } else {
     displayClasses();
     calculateGPA();
+    displaySchedule();
+    handleLandingAction();
 }
