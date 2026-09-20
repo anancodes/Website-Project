@@ -1,0 +1,345 @@
+
+
+<!DOCTYPE html>
+<html>
+<head><title>
+	HomeAccess
+</title>
+    
+    <link href="/HomeAccess/Stylesheets/Themes/Base/css?v=ErOiUuOsVp6tquD2fInmzTQl3A3SlFxTXp8j5mZ8LI01" rel="Stylesheet" type="text/css" /> 
+
+    
+    <link rel="Stylesheet" href="/HomeAccess/eSchoolPLUSResource/GetEmbeddedStyle?file=CrossSite" />
+    <link rel="Stylesheet" href="/HomeAccess/eSchoolPLUSResource/GetEmbeddedStyle?file=ComboBox" />
+    <link rel="Stylesheet" href="/HomeAccess/Stylesheets/Common/font-awesome.css" />
+    
+    
+    <link rel="Stylesheet" href="/HomeAccess/Stylesheets/Site.css" />
+    <link rel="stylesheet" href="/HomeAccess/Stylesheets/Frame/Frame.css" /> 
+    <link rel="SHORTCUT ICON" href="/HomeAccess/Media/Themes/Base/Common/favicon.ico"/>
+    <style>
+        .sg-asp-table-header-row,
+        .ui-jqgrid-view .ui-jqgrid-hdiv, 
+        .ui-jqgrid tr.ui-jqgrid-labels th  {
+	        background-color: #00427c;
+            color: #FFFFFF;
+        }
+    </style>
+
+    <script src="/HomeAccess/Scripts/libs/jquery?v=qIcuP3UP_aRnf7YSojJ0X96urcPMuU40OLTAhIFZUhU1" type="text/javascript"></script>   
+    <script src="/HomeAccess/Scripts/libs/modernizr-2.8.3.js" type="text/javascript"></script>   
+    <script src="/HomeAccess/Scripts/Trirand/ui.multiselect.js" type="text/javascript" ></script>
+    <script src="/HomeAccess/Scripts/Trirand/i18n/grid.locale-en.js" type="text/javascript"></script>
+    <script src="/HomeAccess/Scripts/Trirand/jquery.jqGrid.js" type="text/javascript"></script>
+    <script src="/HomeAccess/Scripts/libs/json2.js" type="text/javascript"></script>
+    <script src="/HomeAccess/eSchoolPLUSResource/GetEmbeddedScript?file=SungardCommon" type="text/javascript"></script>    
+    <script src="/HomeAccess/eSchoolPLUSResource/GetEmbeddedScript?file=Combobox" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(function () {
+            parseForComboBoxes();
+        });
+    </script>    
+    
+
+    <script type="text/javascript">
+        $(SunGard.Common.Init('/HomeAccess/'));
+    </script>
+    
+    
+    
+    
+    <style>        
+        .sg-asp-calendar { width: 100%; font-size: 2.5em; }
+        .sg-asp-calendar-header {
+            border: none;
+	        border-bottom: medium solid #006699;
+	        font-weight: 700;
+	        color: #006699;
+        }
+        .sg-asp-calendar-today { border: 1px solid #006699; }
+
+        .sg-legend { border: 1px solid #006699; }
+        .sg-legend td  { padding-left: 5px; padding-right: 5px; }
+        .sg-legend tr.TableHeader td { text-align: center; }
+
+        .sg-width-38em { width: 38em; }
+    </style>
+    <script type="text/javascript" src="MonthlyView.js"></script>
+    <script type="text/javascript" src="/HomeAccess/Content/Common/Validation.js"></script>
+
+</head>
+<body>
+    
+    <div id='MainContent' class='sg-main-content'>
+        <div class='sg-hac-content'>
+            <form method="post" action="./MonthlyView.aspx" id="fmMain">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="z46RDU3p3/jVzYFrdK8BWSF3Dyb2R27JIMOqVBLs/dMZIWVFbrwRm+mtjLsfoiyzip3PlizJTHSWZawZ80SUpsPPbAaaWxFn3oDDp4Of71M=" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['fmMain'];
+if (!theForm) {
+    theForm = document.fmMain;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="C0F72E2D" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="BmLzrqLbKGrhcPY5irg1n6loz9S9UiqTrCqHz/NtmRebkDxz8wu5G1cx21XpTRk8eB6v/y4UwDjGELsHZPSKncKQCKIHa8Pli/rzCCoGBa9lQUuo9JGoOOnvqRc+fRY9oV/qRgN47AFudzJrItz40P97kSfTyztUDJFmjY3l/sdYUrCQZ73h3i7GtB64A5OxK/lJuGUV63E8IBqY66NLIX3ZVYTiCnqn5bOL9qtWcBXa4iW1VvP+jsoQuH3Ei4lFlhjS3UUb1fcScqwJ/VJdf5sp5UUNchEak9HPdavxuljYAtE/WgAdavyAKgAPYtM0bAHKh4sQWtbvV18mpsKasyt3dG42DJNdA/n8Y/yEKzomtCpChurifExlxlJYQCJMNiE2VWce0t9AmpXCB+Vvm0bTx7H6IcROCCO7NhdCiLdi54sKWCt6dHX5Fggfqu4vnYeyb7BRn/JogJd0aRL1/fWalweTdN9pMeOxIGDSuAaYRUZ8UdrHAM0kuUjVHXpUnH6rtHEVePB4ttuInlNnuSrsAa5L0l8L9o6UzrA1wbWJ0tW/FhIngCFcOhd5SZeraiinSLNRfB1NqHgDQp3Qsc5nFVLzzbE2GvY04sy/ZcfhRaKuHhNqpEJYQvIraTqJluKDU5K2YfaYrUle/5e+jdhUotcwe3D3AtGWX7CCb3gy8M6tFVBuD/4YD+wMjagDNRFTPHGt9j6gUD745gQkU0cA1jOsEysM07f7YbyzJlD9D6g7qT+j6O5R3OwUCJivMfa8RhhWbrm4kifbXEznDU1WI7SDMlxq1ET3n43rFw2C9IU2Im/MH/K9cSYiK1Z1hh/X3ZjwxHRZo6KYXYxdJAhtQoubFXkZibbE21zJoHL5ITmCO0OM0E9m2SVeqJV82GVfqGS6FlZP6rSl8W8FvD2Ez0wBBNbq7NtSVbU8LboALUafL4e3NpAOfHfEhd9iErTyZRwmW4TL9k/ZeOsv7OProsl+W1qneRSCi6hGoA6SVPoCRdhz+uTutCzFKNtJL4DRym3pmTxMde8ia8s1tO/bXBHPuVbSKcJZKZyjjIQ18GhangkocLIRAWUK+4vhdLrSub79bNdjFGFmwYMKySdFefaBK5wKSp/K0NPHsL1YcNCkTMdNbTiR1kkyDMSL3gbDr60Vj1OH06pl0ZI/xi0cHTIv+eJ6FMqmFJ3CBlGLr9SjYYJDLsFBp3AHSqvf+tBp/1law40If1nPSXlHe0K6MfnfoaCGCs6CvMGDaQj5jPXWOvsyA+vEPmfOk/jOpxc3r924e70oxjUuHZnSQrexvglzXU+V1dwiR08PaNwZzi+5d8VEQToXhO4l31M6" />
+</div>
+                
+    
+
+	<div class="sg-header">
+       
+	</div>
+     
+    <div class="sg-content-grid">
+
+        
+
+        <div class="sg-content-alert-container sg-container-content">
+            
+        </div>
+        
+        <table id="plnMain_cldAttendance" class="sg-asp-calendar" cellspacing="0" cellpadding="2" title="Calendar" style="border-width:1px;border-style:None;border-collapse:collapse;">
+	<tr><td colspan="7" style="background-color:White;border-color:White;"><table class="sg-asp-calendar-header" cellspacing="0" style="width:100%;border-collapse:collapse;">
+		<tr><td valign="bottom" style="font-weight:bold;width:15%;"><a href="javascript:__doPostBack('ctl00$plnMain$cldAttendance','V9678')" style="color:Black" title="Go to the previous month"></a></td><td align="center" style="width:70%;">August 2026</td><td align="right" valign="bottom" style="font-weight:bold;width:15%;"><a href="javascript:__doPostBack('ctl00$plnMain$cldAttendance','V9740')" style="color:Black" title="Go to the next month"><span title='' aria-label='' role='button'>&gt;&gt;</span></a></td></tr>
+	</table></td></tr><tr><th align="center" abbr="Sunday" scope="col" style="font-weight:bold;">Sun</th><th align="center" abbr="Monday" scope="col" style="font-weight:bold;">Mon</th><th align="center" abbr="Tuesday" scope="col" style="font-weight:bold;">Tue</th><th align="center" abbr="Wednesday" scope="col" style="font-weight:bold;">Wed</th><th align="center" abbr="Thursday" scope="col" style="font-weight:bold;">Thu</th><th align="center" abbr="Friday" scope="col" style="font-weight:bold;">Fri</th><th align="center" abbr="Saturday" scope="col" style="font-weight:bold;">Sat</th></tr><tr><td align="center" style="color:#999999;background-color:White;width:14%;"></td><td align="center" style="color:#999999;background-color:White;width:14%;"></td><td align="center" style="color:#999999;background-color:White;width:14%;"></td><td align="center" style="color:#999999;background-color:White;width:14%;"></td><td align="center" style="color:#999999;background-color:White;width:14%;"></td><td align="center" style="color:#999999;background-color:White;width:14%;"></td><td align="center" style="width:14%;">&nbsp;</td></tr><tr><td align="center" style="width:14%;">&nbsp;</td><td align="center" style="width:14%;">&nbsp;</td><td align="center" style="width:14%;">&nbsp;</td><td align="center" style="width:14%;">&nbsp;</td><td align="center" style="width:14%;">&nbsp;</td><td align="center" style="width:14%;">&nbsp;</td><td align="center" style="width:14%;">&nbsp;</td></tr><tr><td align="center" style="width:14%;">&nbsp;</td><td align="center" style="width:14%;">&nbsp;</td><td align="center" style="width:14%;">&nbsp;</td><td align="center" style="width:14%;">12</td><td align="center" style="width:14%;">13</td><td align="center" style="width:14%;">14</td><td align="center" style="width:14%;background-color:#CCCCCC;"><span role='img' aria-label='15, School Closed'>15</span></td></tr><tr><td align="center" style="width:14%;background-color:#CCCCCC;"><span role='img' aria-label='16, School Closed'>16</span></td><td align="center" style="width:14%;">17</td><td align="center" style="width:14%;">18</td><td align="center" style="width:14%;">19</td><td align="center" style="width:14%;">20</td><td align="center" style="width:14%;">21</td><td align="center" style="width:14%;background-color:#CCCCCC;"><span role='img' aria-label='22, School Closed'>22</span></td></tr><tr><td align="center" style="width:14%;background-color:#CCCCCC;"><span role='img' aria-label='23, School Closed'>23</span></td><td align="center" style="width:14%;">24</td><td align="center" style="width:14%;">25</td><td align="center" style="width:14%;">26</td><td align="center" style="width:14%;">27</td><td align="center" style="width:14%;">28</td><td align="center" style="width:14%;background-color:#CCCCCC;"><span role='img' aria-label='29, School Closed'>29</span></td></tr><tr><td align="center" style="width:14%;background-color:#CCCCCC;"><span role='img' aria-label='30, School Closed'>30</span></td><td align="center" style="width:14%;">31</td><td align="center" style="color:#999999;background-color:White;width:14%;"></td><td align="center" style="color:#999999;background-color:White;width:14%;"></td><td align="center" style="color:#999999;background-color:White;width:14%;"></td><td align="center" style="color:#999999;background-color:White;width:14%;"></td><td align="center" style="color:#999999;background-color:White;width:14%;"></td></tr>
+</table>
+        
+        <div class="sg-asp-calendar-header">
+            <label id="lblColorLegend">Color Legend</label>
+        </div>
+        <div class="sg-clearfix" role="list" aria-label="Color Legend">
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #660000;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Absent - Unexcused</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #006600;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>College Visit/Military Visit</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #00cc00;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Court Appearance</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #666600;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>CV Related</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #00ffff;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>District Outage / Individual Outage / Technology Issue (Internet Outage) / Power Outage</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #0000cc;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Doctor Note</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #6666ff;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Dr. Note due to excessive abs.</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #6600cc;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Ex Absence due to healthcare</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #00cc00;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Excused - Nurse</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #00cc00;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Excused Absence w/note</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #00cccc;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Excused Late/Early Dismissal</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #00cc00;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Homebound Instruction/CEHI</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #000000;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>In-School Suspension</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #660000;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Informed Concern 16DEP</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #00cc00;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>KISD Approved Absence</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #00cccc;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Late Bus</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #00cc00;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>McKinney-Vento</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #00cc00;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Medicaid Eligible</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #00cc00;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Mentorship Absence</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #666666;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Out of School Suspension</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #cc00cc;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Personal Illness w/note</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #cccccc;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Present</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #cccccc;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Present b/not in class</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #00cc00;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Religious Holy Day and other</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #000000;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Remote Attendance Engaged</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #000000;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Remote Attendance Unengaged</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #cc66ff;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Remote Conferencing</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #cccccc;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Remote Present Asynchronous</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #cccccc;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Remote Present Synchronous</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #996600;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>School Sponsored non UIL</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #ff6600;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>SYA Unexcused Absence</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #ff0000;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Truancy</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #996600;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>UIL Activities</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #ffff00;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Unex Late Arrival/Early Depart</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #FFCC99;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>Multiple Attendance Codes</span>
+            </div>
+            
+            <div class="sg-left sg-width-38em" role="listitem">
+                <span style="background-color: #CCCCCC;" aria-hidden="true">&nbsp;&nbsp;&nbsp;</span>
+                <span>School Closed</span>
+            </div>
+            
+        </div>
+    </div>
+
+    <input name="ctl00$plnMain$hdnValidMHACLicense" type="hidden" id="plnMain_hdnValidMHACLicense" value="N" />
+    <input name="ctl00$plnMain$hdnPeriod" type="hidden" id="plnMain_hdnPeriod" />
+    <input name="ctl00$plnMain$hdnAttendance" type="hidden" id="plnMain_hdnAttendance" />
+    <input name="ctl00$plnMain$hdnDismissTime" type="hidden" id="plnMain_hdnDismissTime" />
+    <input name="ctl00$plnMain$hdnArriveTime" type="hidden" id="plnMain_hdnArriveTime" />
+    <input name="ctl00$plnMain$hdnColorLegend" type="hidden" id="plnMain_hdnColorLegend" />
+    <input name="ctl00$plnMain$hdnCalTooltip" type="hidden" id="plnMain_hdnCalTooltip" />
+    <input name="ctl00$plnMain$hdnCalPrvMthToolTip" type="hidden" id="plnMain_hdnCalPrvMthToolTip" />
+    <input name="ctl00$plnMain$hdnCalNxtMthToolTip" type="hidden" id="plnMain_hdnCalNxtMthToolTip" />
+    <input name="ctl00$plnMain$hdnMultipleAttendenceCodes" type="hidden" id="plnMain_hdnMultipleAttendenceCodes" value="Multiple Attendance Codes" />
+    <input name="ctl00$plnMain$hdnSchoolClosed" type="hidden" id="plnMain_hdnSchoolClosed" value="School Closed" />
+    <input name="ctl00$plnMain$hdnLegendNoCodes" type="hidden" id="plnMain_hdnLegendNoCodes" value="Attendance Codes could not be found." />
+    <input name="ctl00$plnMain$hdnHyperlinkText_exist" type="hidden" id="plnMain_hdnHyperlinkText_exist" value="(Alerts Are Limited. Click to View List of Selected Choices.)" /> 
+    <input name="ctl00$plnMain$hdnHyperlinkText_Noexist" type="hidden" id="plnMain_hdnHyperlinkText_Noexist" value="(Limit Alerts to Specific Types of Attendance)" /> 
+
+            </form>
+        </div>
+    </div>
+    <script>
+        $(function () {
+            // Build the jQuery UI buttons
+            $('.sg-buttonset').controlgroup();
+            $('.sg-button').button();
+            window.parent.$('.sg-legacy-iframe').height($('.sg-main-content').height()); // set the init size
+            // Increase length of smaller content windows to reduce cutoffs in dropdowns. 
+            var iframeHeight = window.parent.$('.sg-legacy-iframe').height(); 
+            if (iframeHeight < 450)
+            { window.parent.$('.sg-legacy-iframe').height($('.sg-main-content').height() + 200); }
+           
+        })
+    </script>
+</body>
+</html>
