@@ -22,6 +22,7 @@ const { HacSession, BASE_URL } = require("./hac-client");
 const { parseClasswork } = require("./services/parseClasswork");
 const { mapToGradeway } = require("./services/mapToGradeway");
 const { parseSchedule } = require("./services/parseSchedule");
+const { parseMonthlyHtml } = require("./services/parseAttendance");
 
 const app = express();
 app.set("trust proxy", 1); // needed so req.secure is accurate behind Render's proxy
@@ -156,6 +157,114 @@ app.post("/api/sync-schedule", async (req, res) => {
   } catch (err) {
     console.error("Schedule sync error:", err.message);
     res.status(500).json({ error: "sync_failed", message: err.message });
+  }
+});
+
+// --- Attendance sync route ---
+// --- Attendance sync route (walks backward through months) ---
+app.post("/api/sync-attendance", async (req, res) => {
+  try {
+    const resolved = await resolveSession(req, res);
+    if (!resolved) return;
+    const { session, token, usedCache } = resolved;
+
+    // Visit parent shell for session context
+    const parentRes = await session.fetch("/Attendance/MonthView");
+    if (parentRes.url.toLowerCase().includes("logon")) {
+      if (handleExpiredSession(res, true, usedCache, token)) return;
+    }
+
+    // The MonthlyView path we POST/GET repeatedly
+    const currentUrl = "/Content/Attendance/MonthlyView.aspx";
+
+    // Fetch first (current) month
+    let response = await session.fetch(currentUrl, {
+      headers: { Referer: `${BASE_URL}/Attendance/MonthView` },
+    });
+    if (response.url.toLowerCase().includes("logon")) {
+      if (handleExpiredSession(res, true, usedCache, token)) return;
+    }
+
+    const { parseMonthlyHtml } = require("./services/parseAttendance");
+
+    // Helpers copied from walk-attendance-months.js pattern
+    function extractHiddenFieldsFromHtml(html) {
+      const cheerio = require("cheerio");
+      const $ = cheerio.load(html);
+      const fields = {};
+      $('input[type="hidden"]').each((_, el) => {
+        const name = $(el).attr("name");
+        if (name) fields[name] = $(el).attr("value") || "";
+      });
+      return fields;
+    }
+
+    function findPreviousMonthArgInHtml(html) {
+      const cheerio = require("cheerio");
+      const $ = cheerio.load(html);
+      const link = $('a[title*="previous month" i]').first();
+      if (!link || !link.length) return null;
+      const href = link.attr("href") || "";
+      const match = href.match(/__doPostBack\('([^']+)','([^']*)'\)/);
+      return match ? { target: match[1], argument: match[2] } : null;
+    }
+
+    const MAX_MONTHS = 15; // safety cap; tune if needed
+    let html = await response.text();
+    const allFlagged = [];
+
+    for (let i = 0; i < MAX_MONTHS; i++) {
+      // parse this month's html for abnormal codes
+      const monthFlagged = parseMonthlyHtml(html);
+      if (monthFlagged && monthFlagged.length) {
+        allFlagged.push(...monthFlagged);
+      }
+
+      // find previous month postback instruction
+      const prev = findPreviousMonthArgInHtml(html);
+      if (!prev) break; // no earlier month link found -> stop
+
+      // build the postback form: include all hidden fields plus the event target/argument
+      const fields = extractHiddenFieldsFromHtml(html);
+      fields["__EVENTTARGET"] = prev.target;
+      fields["__EVENTARGUMENT"] = prev.argument;
+      const form = new URLSearchParams(fields);
+
+      // POST back to get the previous month
+      response = await session.fetch(currentUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Referer: `${BASE_URL}${currentUrl}`,
+        },
+        body: form.toString(),
+      });
+
+      if (response.url.toLowerCase().includes("logon")) {
+        // session expired partway through walking months
+        if (handleExpiredSession(res, true, usedCache, token)) return;
+        break;
+      }
+
+      html = await response.text();
+    }
+
+    // dedupe final results by monthLabel|day|code (keep first occurrence)
+    const seen = new Set();
+    const deduped = [];
+    for (const r of allFlagged) {
+      const key = `${r.monthLabel}|${r.day}|${r.code || ""}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        deduped.push(r);
+      }
+    }
+
+    if (!usedCache) setSessionCookie(res, token);
+    res.json(deduped);
+  } catch (err) {
+    console.error("Attendance sync error:", err && err.message ? err.message : err);
+    res.status(500).json({ error: "sync_failed", message: err.message || String(err) });
   }
 });
 

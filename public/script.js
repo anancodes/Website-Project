@@ -624,7 +624,7 @@ async function syncSchedule(credentials) {
         });
 
         if (response.status === 401) {
-            openScheduleLoginForm();
+            openScheduleLoginForm("schedule");
             return;
         }
 
@@ -648,7 +648,12 @@ async function syncSchedule(credentials) {
     }
 }
 
-function openScheduleLoginForm() {
+// Which sync (schedule vs attendance) triggered the shared login form,
+// so submitting it retries the right one.
+let pendingSyncAction = "schedule";
+
+function openScheduleLoginForm(action) {
+    pendingSyncAction = action || "schedule";
     const form = document.getElementById("scheduleLoginForm");
     if (form) form.classList.add("show");
 }
@@ -667,7 +672,110 @@ function submitScheduleLogin() {
         return;
     }
 
-    syncSchedule({ username, password });
+    if (pendingSyncAction === "attendance") {
+        syncAttendance({ username, password });
+    } else {
+        syncSchedule({ username, password });
+    }
+}
+
+// =============================================
+// ATTENDANCE
+// =============================================
+
+function loadAttendance() {
+    try {
+        return JSON.parse(localStorage.getItem("attendance")) || [];
+    } catch (e) {
+        console.error("Error loading attendance from localStorage:", e);
+        return [];
+    }
+}
+
+function saveAttendance(flaggedDays) {
+    try {
+        localStorage.setItem("attendance", JSON.stringify(flaggedDays));
+    } catch (e) {
+        console.error("Error saving attendance to localStorage:", e);
+        alert("Failed to save attendance. Please check your storage.");
+    }
+}
+
+async function syncAttendance(credentials) {
+    const button = document.getElementById("syncAttendanceButton");
+    const originalText = button ? button.textContent : "";
+    if (button) {
+        button.textContent = "Syncing...";
+        button.disabled = true;
+    }
+
+    try {
+        const response = await fetch("/api/sync-attendance", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(credentials || {})
+        });
+
+        if (response.status === 401) {
+            openScheduleLoginForm("attendance");
+            return;
+        }
+
+        if (!response.ok) {
+            const body = await response.json().catch(() => ({}));
+            throw new Error(body.message || `Server responded with ${response.status}`);
+        }
+
+        const flaggedDays = await response.json();
+        saveAttendance(flaggedDays);
+        displayAttendance();
+        closeScheduleLoginForm();
+    } catch (e) {
+        console.error("Attendance sync failed:", e);
+        alert(e.message || "Couldn't sync attendance. Check your connection and try again.");
+    } finally {
+        if (button) {
+            button.textContent = originalText;
+            button.disabled = false;
+        }
+    }
+}
+
+function toggleAttendanceDetails() {
+    const list = document.getElementById("attendanceDetailsList");
+    const icon = document.getElementById("attendanceExpandIcon");
+    if (!list) return;
+    const isOpen = list.style.display === "block";
+    list.style.display = isOpen ? "none" : "block";
+    if (icon) icon.classList.toggle("expanded", !isOpen);
+}
+
+function displayAttendance() {
+    const card = document.getElementById("attendanceSummaryCard");
+    const countEl = document.getElementById("attendanceSummaryCount");
+    const list = document.getElementById("attendanceDetailsList");
+    if (!card || !countEl || !list) return;
+
+    const flaggedDays = loadAttendance();
+
+    if (flaggedDays.length === 0) {
+        card.style.display = "none";
+        return;
+    }
+    card.style.display = "block";
+
+    countEl.textContent = `${flaggedDays.length} Attendance Code${flaggedDays.length === 1 ? "" : "s"} Found`;
+
+    list.innerHTML = flaggedDays.map(d => `
+        <div class="attendance-item">
+            <div class="attendance-item-info">
+                <span class="attendance-item-date">${escapeHtml(d.monthLabel)} — Day ${escapeHtml(String(d.day))}</span>
+                <span class="attendance-item-period">Period ${escapeHtml(d.period)}</span>
+            </div>
+            <span class="attendance-item-desc">${escapeHtml(d.description)}</span>
+        </div>
+    `).join("");
 }
 
 // Groups schedule rows by their marking-period block (e.g. "M1, M2,
@@ -779,11 +887,13 @@ if (document.readyState === "loading") {
         displayClasses();
         calculateGPA();
         displaySchedule();
+        displayAttendance();
         handleLandingAction();
     });
 } else {
     displayClasses();
     calculateGPA();
     displaySchedule();
+    displayAttendance();
     handleLandingAction();
 }

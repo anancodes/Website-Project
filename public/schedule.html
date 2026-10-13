@@ -31,13 +31,31 @@
         <p>Synced straight from HAC</p>
       </div>
 
-      <button
-        class="add-class-button"
-        id="syncScheduleButton"
-        onclick="syncSchedule()"
-      >
-        Sync Schedule
-      </button>
+      <div class="page-header-actions">
+        <button
+          class="add-class-button"
+          id="syncScheduleButton"
+          onclick="syncSchedule()"
+        >
+          Sync Schedule
+        </button>
+
+        <button
+          class="add-class-button sync-hac-button"
+          id="syncAttendanceButton"
+          onclick="syncAttendance()"
+        >
+          Sync Attendance
+        </button>
+      </div>
+    </section>
+
+    <section id="attendanceSummaryCard" class="card" style="display:none;">
+      <div class="attendance-summary-header" onclick="toggleAttendanceDetails()">
+        <h3 id="attendanceSummaryCount">0 Attendance Codes Found</h3>
+        <span id="attendanceExpandIcon" class="expand-icon">▼</span>
+      </div>
+      <div id="attendanceDetailsList" class="attendance-details-list" style="display:none;"></div>
     </section>
 
     <section class="class-form" id="scheduleLoginForm">
